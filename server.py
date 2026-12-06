@@ -254,9 +254,13 @@ def answer_question(question, sensors, fetch, now):
     start = now - timedelta(hours=hours_needed)
     sensor_kind = KINDS[question]
     series = defaultdict(dict)
-    for asset_uid, sensor in sensors.items():
+    per_cycle_series = set()
+    for sensor_key, sensor in sensors.items():
         if sensor["kind"] == sensor_kind:
             key = sensor["house"], sensor["device"], sensor["field"]
+            if sensor.get("reports_liters_per_cycle"):
+                per_cycle_series.add(key)
+            asset_uid = sensor.get("asset_uid", sensor_key)
             series[key].update(sensor_readings(asset_uid, sensor, fetch, start, now))
 
     end_label = now.astimezone(PST).strftime("%Y-%m-%d %H:%M:%S %Z")
@@ -273,11 +277,16 @@ def answer_question(question, sensors, fetch, now):
         cutoff = now - timedelta(hours=hours)
         values = []
         covered_houses = set()
-        for (house, _, _), readings in series.items():
+        for key, readings in series.items():
             samples = sorted((ts, value) for ts, value in readings.items() if ts >= cutoff)
-            results = list(dishwasher_cycles(samples)) if question == WATER else [value for _, value in samples]
+            if question == MOISTURE:
+                results = [value for _, value in samples]
+            elif key in per_cycle_series:
+                results = [value / LITERS_PER_GALLON for _, value in samples if value > 0]
+            else:
+                results = list(dishwasher_cycles(samples))
             if results:
-                covered_houses.add(house)
+                covered_houses.add(key[0])
                 values.extend(results)
         if values:
             contributors = ", ".join(f"House {house}" for house in sorted(covered_houses))

@@ -6,5 +6,49 @@
   "8512b19c-eb60-4178-83ad-5c60ecf8856e": {"house": "A", "device": "Fridge 2", "kind": "current", "field": "Fridge2_Ammeter"},
   "a07bb6da-5953-49f0-8830-8cca7b0a9923": {"house": "A", "device": "Fridge 2", "kind": "temperature", "field": "Fridge2_Thermistor"},
   "cgw-k49-ee8-fi9": {"house": "A", "device": "Dishwasher", "kind": "water", "field": "Dishwasher_Water"},
-  "2t5-1ch-aqa-xq4": {"house": "A", "device": "Dishwasher", "kind": "current", "field": "Dishwasher_Ammeter"}
+  "2t5-1ch-aqa-xq4": {"house": "A", "device": "Dishwasher", "kind": "current", "field": "Dishwasher_Ammeter"},
+  "d5bd7deb-67f4-43b7-bd3d-652e624484c0": {
+    "house": "B",
+    "device": "Fridge 2",
+    "kind": "moisture",
+    "field": "Refrigerator 1 Moisture 2 0a037479-fa70-4b64-aa9b-df2dfe3b8118",
+    "shared_since": "2026-12-06T06:47:13+00:00"
+  },
+  "r46-22z-rjw-6ow": {
+    "house": "B",
+    "device": "Dishwasher 1",
+    "kind": "water",
+    "field": "Dishwasher 1 Water Consumption",
+    "reports_liters_per_cycle": true,
+    "shared_since": "2026-12-05T22:46:39-08:00"
+  },
+  "711-w36-1s1-b1g": {
+    "house": "B",
+    "device": "Fridge 1",
+    "kind": "current",
+    "field": "Refrigerator 1 Ammeter"
+  },
+  "house-b-fridge-1-moisture": {
+    "asset_uid": "711-w36-1s1-b1g",
+    "house": "B",
+    "device": "Fridge 1",
+    "kind": "moisture",
+    "field": "Refrigerator 1 Moisture"
+  },
+  "house-b-fridge-2-current": {
+    "asset_uid": "d5bd7deb-67f4-43b7-bd3d-652e624484c0",
+    "house": "B",
+    "device": "Fridge 2",
+    "kind": "current",
+    "field": "Refrigerator 1 Ammeter 1 0a037479-fa70-4b64-aa9b-df2dfe3b8118",
+    "shared_since": "2026-12-06T06:47:13+00:00"
+  },
+  "house-b-dishwasher-1-current": {
+    "asset_uid": "r46-22z-rjw-6ow",
+    "house": "B",
+    "device": "Dishwasher 1",
+    "kind": "current",
+    "field": "Dishwasher 1 Ammeter",
+    "shared_since": "2026-12-05T22:46:39-08:00"
+  }
 }
