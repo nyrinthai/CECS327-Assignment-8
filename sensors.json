@@ -1,0 +1,10 @@
+{
+  "rfu-963-dzz-5w1": {"house": "A", "device": "Fridge 1", "kind": "moisture", "field": "Fridge1_Moisture"},
+  "68g-nns-oyz-25g": {"house": "A", "device": "Fridge 1", "kind": "current", "field": "Fridge1_Ammeter"},
+  "ep2-w4g-9fu-h9e": {"house": "A", "device": "Fridge 1", "kind": "temperature", "field": "Fridge1_Thermistor"},
+  "bb8f6471-883c-48ff-9fbe-1791035c39c9": {"house": "A", "device": "Fridge 2", "kind": "moisture", "field": "Fridge2_Moisture"},
+  "8512b19c-eb60-4178-83ad-5c60ecf8856e": {"house": "A", "device": "Fridge 2", "kind": "current", "field": "Fridge2_Ammeter"},
+  "a07bb6da-5953-49f0-8830-8cca7b0a9923": {"house": "A", "device": "Fridge 2", "kind": "temperature", "field": "Fridge2_Thermistor"},
+  "cgw-k49-ee8-fi9": {"house": "A", "device": "Dishwasher", "kind": "water", "field": "Dishwasher_Water"},
+  "2t5-1ch-aqa-xq4": {"house": "A", "device": "Dishwasher", "kind": "current", "field": "Dishwasher_Ammeter"}
+}
